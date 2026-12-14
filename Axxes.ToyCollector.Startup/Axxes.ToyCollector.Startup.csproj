@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Axxes.ToyCollector.Core.Contracts\Axxes.ToyCollector.Core.Contracts.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.Core.Logic\Axxes.ToyCollector.Core.Logic.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.Core.Models\Axxes.ToyCollector.Core.Models.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.DataAccess\Axxes.ToyCollector.DataAccess.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.DependencyResolution\Axxes.ToyCollector.DependencyResolution.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.Migrations.EFCore\Axxes.ToyCollector.Migrations.EFCore.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.Plugins.Lego\Axxes.ToyCollector.Plugins.Lego.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.Plugins.Marbles\Axxes.ToyCollector.Plugins.Marbles.csproj" />
+      <ProjectReference Include="..\Axxes.ToyCollector.Web\Axxes.ToyCollector.Web.csproj" />
+    </ItemGroup>
+
+</Project>

@@ -2,8 +2,6 @@
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Autofac;
-using Autofac.Extensions.DependencyInjection;
 using Axxes.ToyCollector.Core.Contracts.Database;
 using Axxes.ToyCollector.Core.Contracts.DependencyResolution.Options;
 using Axxes.ToyCollector.DependencyResolution;
@@ -15,7 +13,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.OpenApi.Models;
+using Microsoft.Extensions.Hosting;
+using Microsoft.OpenApi;
 using Newtonsoft.Json;
 using Swashbuckle.AspNetCore.Swagger;
 
@@ -24,15 +23,15 @@ namespace Axxes.ToyCollector.Web
     public class Startup
     {
         public IConfiguration Configuration { get; }
-        public IHostingEnvironment Environment { get; }
+        public IWebHostEnvironment Environment { get; }
 
-        public Startup(IConfiguration configuration, IHostingEnvironment environment)
+        public Startup(IConfiguration configuration, IWebHostEnvironment environment)
         {
             Configuration = configuration;
             Environment = environment;
         }
 
-        public IServiceProvider ConfigureServices(IServiceCollection services)
+        public void ConfigureServices(IServiceCollection services)
         {
             services.Configure<CookiePolicyOptions>(options =>
             {
@@ -60,8 +59,6 @@ namespace Axxes.ToyCollector.Web
                     { c.SwaggerDoc("v1", new OpenApiInfo{Title = "Toy Collector API", Version = "v1"}); }
                 )
                 .AddSwaggerGenNewtonsoftSupport();
-
-            return CreateApplicationServiceProvider(services);
         }
 
         private void LoadAspnetApplicationPlugins(ApplicationPartManager apm)
@@ -93,7 +90,7 @@ namespace Axxes.ToyCollector.Web
 
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env,
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env,
             IDatabaseInitializer databaseInit)
         {
             if (env.IsDevelopment())
@@ -127,21 +124,5 @@ namespace Axxes.ToyCollector.Web
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
         }
-
-        #region Autofac
-
-        public IContainer ApplicationContainer { get; private set; }
-        private IServiceProvider CreateApplicationServiceProvider(IServiceCollection services)
-        {
-            var builder = new ContainerBuilder();
-
-            builder.Populate(services);
-
-            ApplicationContainer = builder.Build();
-
-            return new AutofacServiceProvider(ApplicationContainer);
-        }
-
-        #endregion
     }
 }

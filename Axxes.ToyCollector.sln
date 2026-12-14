@@ -13,6 +13,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Axxes.ToyCollector.DataAcce
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Axxes.ToyCollector.DependencyResolution", "Axxes.ToyCollector.DependencyResolution\Axxes.ToyCollector.DependencyResolution.csproj", "{B716BB18-8522-4C0E-BB76-7D5248EA4031}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0-Startup", "0-Startup", "{97FAEE86-41A5-4D6D-A01F-AC3C11BBF27D}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1-Core", "1-Core", "{6E01CD49-E61D-4EFB-A699-DFE6F16DCE3F}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2-DI", "2-DI", "{A0E35DC2-FD55-466E-B2C5-3E67290A19D8}"
@@ -43,6 +45,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Axxes.ToyCollector.Tests.Core", "Axxes.ToyCollector.Tests.Core\Axxes.ToyCollector.Tests.Core.csproj", "{EEE21D37-CFDD-40D1-8CC7-B0B8239198D4}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "9-Tests", "9-Tests", "{5B08FFCC-4F99-48B7-8E4C-1485E39386BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Axxes.ToyCollector.Startup", "Axxes.ToyCollector.Startup\Axxes.ToyCollector.Startup.csproj", "{53BE558B-7C8C-43C2-A8FE-F0DB2DE9217D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -90,11 +94,16 @@ Global
 		{EEE21D37-CFDD-40D1-8CC7-B0B8239198D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EEE21D37-CFDD-40D1-8CC7-B0B8239198D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EEE21D37-CFDD-40D1-8CC7-B0B8239198D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53BE558B-7C8C-43C2-A8FE-F0DB2DE9217D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53BE558B-7C8C-43C2-A8FE-F0DB2DE9217D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53BE558B-7C8C-43C2-A8FE-F0DB2DE9217D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53BE558B-7C8C-43C2-A8FE-F0DB2DE9217D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+	    {53BE558B-7C8C-43C2-A8FE-F0DB2DE9217D} = {97FAEE86-41A5-4D6D-A01F-AC3C11BBF27D}
 		{040723FE-3AAB-4637-A686-B1238A0C7911} = {E167C364-5FF0-408C-B531-5CE6F7E0244F}
 		{D87042C6-1C6C-4203-BF07-B655AAF7FBD8} = {6E01CD49-E61D-4EFB-A699-DFE6F16DCE3F}
 		{78168562-CA77-403E-ABE2-98BFF1113114} = {6E01CD49-E61D-4EFB-A699-DFE6F16DCE3F}
